@@ -1,0 +1,38 @@
+@use "sass:math";
+@import './variables.scss';
+
+@function fluid-type(
+  $min-value,
+  $max-value,
+  $min-vw: 37.5rem,
+  $max-vw: 192rem
+) {
+  $is-rem: true;
+  $schema: ($min-value, $max-value, $min-vw, $max-vw);
+
+  @each $unit in $schema {
+    @if math.unit($unit) != rem {
+      $is-rem: false;
+      @error "`#{$unit}` it is not of the 'rem' type. All units must have the same unit type: rem";
+    }
+  }
+
+  @if $is-rem == false {
+    @return -1;
+  }
+
+  @if $min-value == $max-value {
+    @return $min-value;
+  }
+
+  $factor: math.div(1, ($max-vw - $min-vw)) * ($max-value - $min-value);
+  $calc-value: unquote(
+    "#{ $min-value - ($min-vw * $factor) } + #{ 100vw * $factor }"
+  );
+
+  @return clamp(
+    #{if($min-value > $max-value, $max-value, $min-value)},
+    #{$calc-value},
+    #{if($min-value > $max-value, $min-value, $max-value)}
+  );
+}

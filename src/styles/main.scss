@@ -1,0 +1,28 @@
+@import './variables.scss';
+@import './mixins.scss';
+
+body {
+  background-color: $background-color;
+  color: $text-primary;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 0.6rem;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $text-secondary;
+  border-radius: 0.3rem;
+
+  &:hover {
+    background: $primary-color;
+  }
+}
